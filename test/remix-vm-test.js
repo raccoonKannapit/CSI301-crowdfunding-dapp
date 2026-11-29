@@ -22,7 +22,7 @@
   await reverts('milestones must sum to goal', () => c.callStatic.createCampaign('x', e('3'), 600, ['a', 'b'], [e('1'), e('1')]));
   await reverts('needs at least one milestone', () => c.callStatic.createCampaign('x', e('1'), 600, [], []));
   await wait(c.createCampaign('IoT', e('3'), 600, ['prototype', 'production'], [e('1'), e('2')]));
-  await wait(c.createCampaign('AI', e('3'), 20, ['model'], [e('3')]));
+  await wait(c.createCampaign('AI', e('3'), 12, ['model'], [e('3')]));
 
   await reverts('owner cannot contribute', () => c.callStatic.contribute(1, { value: e('1') }));
   await wait(as(A).contribute(2, { value: e('1') }));
@@ -59,6 +59,7 @@
   await sleep(17);
   await reverts('vote closes after voting period', () => as(A).callStatic.vote(1, true));
   await reverts('no refund while active', () => as(A).callStatic.claimRefund(1));
+  await reverts('cannot cancel before stall period', () => as(B).callStatic.cancelStalled(1));
 
   // AI ไม่ถึงเป้า
   check('missed goal becomes failed', (await c.state(2)) === 1);
