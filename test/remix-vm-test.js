@@ -65,10 +65,9 @@
   check('missed goal becomes failed', (await c.state(2)) === 1);
   await reverts('no contribution after deadline', () => as(B).callStatic.contribute(2, { value: e('1') }));
   await reverts('only contributors refund', () => as(B).callStatic.claimRefund(2));
-  before = await provider.getBalance(accounts[1]);
-  let receipt = await wait(as(A).claimRefund(2));
-  let gas = receipt.gasUsed.mul(receipt.effectiveGasPrice);
-  check('failed campaign refunds in full', (await provider.getBalance(accounts[1])).sub(before).add(gas).eq(e('1')));
+  before = await provider.getBalance(c.address);
+  await wait(as(A).claimRefund(2));
+  check('failed campaign refunds in full', before.sub(await provider.getBalance(c.address)).eq(e('1')));
   await reverts('cannot refund twice', () => as(A).callStatic.claimRefund(2));
 
   // โครงการค้าง
