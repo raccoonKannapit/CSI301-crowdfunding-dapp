@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InnovateFund - ระดมทุนตาม Milestone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>InnovateFund</h1>
+      <p>ระดมทุนและจ่ายเงินตามความสำเร็จ (Sepolia)</p>
+    </header>
+
+    <p class="edu-notice">โปรเจกต์การศึกษา CSI301 ใช้ Sepolia testnet เท่านั้น ไม่มีเงินจริง ไม่ขอ seed phrase หรือ private key</p>
+
+    <div class="card">
+      <button id="connect">Connect MetaMask</button>
+      <p><span id="account" class="mono">ยังไม่ได้เชื่อมต่อ</span></p>
+      <a id="etherscan" target="_blank" rel="noopener">ดู Smart Contract บน Etherscan</a>
+    </div>
+
+    <nav>
+      <button data-tab="campaigns" class="active">โครงการ</button>
+      <button data-tab="create">สร้างโครงการ</button>
+    </nav>
+
+    <p id="status" role="status"></p>
+
+    <section id="tab-campaigns" class="tab">
+      <div class="card">
+        <h2>โครงการทั้งหมด</h2>
+        <div id="campaignList">กำลังโหลด...</div>
+      </div>
+      <div id="detail"></div>
+    </section>
+
+    <section id="tab-create" class="tab" hidden>
+      <div class="card">
+        <h2>สร้างโครงการระดมทุน</h2>
+        <form id="campaignForm">
+          <label for="title">ชื่อโครงการ</label>
+          <input id="title" required maxlength="80" placeholder="อุปกรณ์ IoT ประหยัดพลังงาน">
+          <label for="duration">ระยะเวลาระดมทุน</label>
+          <div class="row">
+            <input id="duration" type="number" min="1" value="7" required>
+            <select id="unit">
+              <option value="86400">วัน</option>
+              <option value="3600">ชั่วโมง</option>
+              <option value="60">นาที</option>
+            </select>
+          </div>
+          <label>Milestone (รายละเอียดบนเชนเป็นสาธารณะ)</label>
+          <div id="milestoneInputs"></div>
+          <button type="button" id="addMilestone" class="secondary">+ เพิ่ม Milestone</button>
+          <p>เป้าหมายเงินทุน (ผลรวมทุก Milestone): <strong id="goal">0.0 ETH</strong></p>
+          <button type="submit">สร้างโครงการ</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
