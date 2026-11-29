@@ -81,7 +81,8 @@ const nowSeconds = () => Math.floor(Date.now() / 1000);
 function remaining(deadline) {
   const left = Number(deadline) - nowSeconds();
   if (left <= 0) return "หมดเวลาแล้ว";
-  const d = Math.floor(left / 86400), h = Math.floor((left % 86400) / 3600), m = Math.ceil((left % 3600) / 60);
+  const total = Math.ceil(left / 60); // ปัดเป็นนาทีก่อน ไม่ให้แสดง 60 นาที
+  const d = Math.floor(total / 1440), h = Math.floor((total % 1440) / 60), m = total % 60;
   return `เหลือ ${d ? d + " วัน " : ""}${h ? h + " ชม. " : ""}${m} นาที`;
 }
 function parseAmount(text) {
@@ -322,7 +323,7 @@ async function showCampaign(id) {
     const action = Number(h.action);
     const parts = [ACTIONS[action]];
     if (h.milestone) parts.push("Milestone " + h.milestone);
-    if (h.amount) parts.push(eth(h.amount));
+    if (h.amount) parts.push((action === 0 ? "เป้าหมาย " : action === 3 || action === 4 ? "คะแนน " : "") + eth(h.amount));
     const item = el("div", undefined, "item");
     item.append(el("strong", parts.join(" · ")), el("p", `${date(h.time)} · ${short(h.actor)}${h.note ? " · " + h.note : ""}`));
     log.append(item);
