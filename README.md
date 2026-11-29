@@ -16,7 +16,7 @@
     <a href="https://raccoonkannapit.github.io/CSI301-crowdfunding-dapp/"><strong>🌐 เปิดเว็บ</strong></a> ·
     <a href="#run-locally"><strong>🖥️ รันบนเครื่อง</strong></a> ·
     <a href="contracts/MilestoneCrowdfund.sol"><strong>📄 ซอร์สสัญญา</strong></a> ·
-    <a href="https://sepolia.etherscan.io/address/__ADDRESS__#code"><strong>✅ สัญญาที่ Verify แล้ว</strong></a>
+    <a href="https://sepolia.etherscan.io/address/0x30637640EC09356336d92f92b3B3B84CbD66ab57#code"><strong>✅ สัญญาที่ Verify แล้ว</strong></a>
   </p>
 
   <div align="center">
@@ -50,8 +50,8 @@
 | 🌐 เว็บไซต์ | [InnovateFund บน GitHub Pages](https://raccoonkannapit.github.io/CSI301-crowdfunding-dapp/) |
 | 💻 ซอร์สหน้าเว็บ | [index.html](index.html) · [app.js](app.js) · [style.css](style.css) |
 | 📄 ซอร์สสัญญา | [MilestoneCrowdfund.sol](contracts/MilestoneCrowdfund.sol) |
-| ✅ Contract Address บน Sepolia · Verified | [`__ADDRESS__`](https://sepolia.etherscan.io/address/__ADDRESS__#code) |
-| 🚀 ธุรกรรม Deploy | [ดูบน Sepolia Etherscan](https://sepolia.etherscan.io/tx/__TX__) |
+| ✅ Contract Address บน Sepolia · Verified | [`0x30637640EC09356336d92f92b3B3B84CbD66ab57`](https://sepolia.etherscan.io/address/0x30637640EC09356336d92f92b3B3B84CbD66ab57#code) |
+| 🚀 ธุรกรรม Deploy | [ดูบน Sepolia Etherscan](https://sepolia.etherscan.io/tx/0x776cd3245c52315b59679868034023a29766b92d8b865412b99dd5e1ed1fd2f6) |
 | ⚙️ ค่าการเชื่อมต่อ | [config.js](config.js) |
 | 🧪 ชุดทดสอบ Remix VM | [remix-vm-test.js](test/remix-vm-test.js) |
 
